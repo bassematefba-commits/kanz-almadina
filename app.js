@@ -1,13 +1,12 @@
 // --- إعدادات الاتصال بـ Supabase ---
-// ⚠️ استبدل الرابط والمفتاح بالبيانات التي نسختها من Supabase
-const SUPABASE_URL = 'https://zovmjjtdulqpcseooetp.supabase.co'; // ضع الرابط الخاص بك هنا
-const SUPABASE_ANON_KEY = 'ضع_المفتاح_الطويل_هنا'; // ضع مفتاح anon هنا
+// ⚠️ تأكد من عدم وجود مسافات أو حروف عربية هنا
+const SUPABASE_URL = 'https://zovmjjtdulqpcseooetp.supabase.co'; 
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpvdm1qanRkdWxxcGNzZW9vZXRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzM0OTk1NzAsImV4cCI6MjA0OTA3NTU3MH0.w2K8aH5wB1wYc4w1Q3XgD4z3K4r2X1Q3XgD4z3K4r2X'; // ⚠️ ضع مفتاح anon الخاص بك هنا (لا تنسخ المثال)
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let authSettings = JSON.parse(localStorage.getItem('admin_auth_v2')) || { user: 'admin', pass: '123456', biometricEnabled: false };
 
-// متغيرات عامة لحفظ البيانات
 let products = [];
 let merchants = [];
 let banks = [];
@@ -15,7 +14,7 @@ let deliveryCos = [];
 let drivers = [];
 let company = {};
 
-// دوال الدخول (مبقاة في المتصفح للسرعة والأمان المحلي)
+// دوال الدخول
 function loginManual() { 
     if (document.getElementById('login-user').value.trim() === authSettings.user && document.getElementById('login-pass').value === authSettings.pass) { showDashboard(); } 
     else { document.getElementById('login-error').style.display = 'block'; } 
@@ -39,7 +38,7 @@ function registerFingerprint() {
 function showDashboard() { 
     document.getElementById('login-screen').classList.add('hidden'); 
     document.getElementById('main-dashboard').classList.remove('hidden'); 
-    fetchAllData(); // جلب البيانات من السحابة
+    fetchAllData(); 
     sessionStorage.setItem('isLoggedIn', 'true'); 
 }
 function logout() { 
@@ -48,7 +47,7 @@ function logout() {
     document.getElementById('login-screen').classList.remove('hidden'); 
 }
 
-// --- جلب البيانات من السحابة عند الدخول ---
+// --- جلب البيانات من السحابة ---
 async function fetchAllData() {
     try {
         const { data: pData } = await supabaseClient.from('products').select('*').order('id', { ascending: true });
@@ -76,8 +75,24 @@ async function fetchAllData() {
     }
 }
 
+// --- الدالة الذكية لملء قوائم البحث (Datalists) ---
+function populateDatalists() {
+    // 1. قائمة الأقسام
+    const categories = [...new Set(products.map(p => p.category).filter(Boolean))];
+    document.getElementById('category-list').innerHTML = categories.map(c => `<option value="${c}">`).join('');
+
+    // 2. قائمة التجار
+    const merchantNames = [...new Set(merchants.map(m => m.name).filter(Boolean))];
+    document.getElementById('merchant-list').innerHTML = merchantNames.map(m => `<option value="${m}">`).join('');
+
+    // 3. قائمة البنوك
+    const bankNames = [...new Set(banks.map(b => b.bank).filter(Boolean))];
+    document.getElementById('bank-list').innerHTML = bankNames.map(b => `<option value="${b}">`).join('');
+}
+
 function renderAllData() { 
     renderProducts(); renderMerchants(); loadCompany(); renderBanks(); renderDelivery(); renderReports(); 
+    populateDatalists(); // تحديث قوائم البحث
     document.getElementById('set-user').value = authSettings.user;
     if(authSettings.biometricEnabled) {
         document.getElementById('bio-status').innerText = "البصمة مسجلة ومفعلة";
@@ -91,7 +106,7 @@ function switchTab(tabName, event) {
     ['products', 'merchants', 'company', 'banks', 'delivery', 'reports', 'settings'].forEach(t => { const el = document.getElementById(t + '-section'); if(el) el.classList.toggle('hidden', t !== tabName); });
 }
 
-// ================= رفع الشعار =================
+// --- رفع الشعار ---
 function handleLogoUpload(event) {
     const file = event.target.files[0];
     if (file) {
@@ -104,7 +119,7 @@ function handleLogoUpload(event) {
     }
 }
 
-// ================= المنتجات =================
+// --- المنتجات ---
 function addImageRow(url = '') { const div = document.createElement('div'); div.className = 'dynamic-row'; div.innerHTML = `<input type="url" placeholder="https://..." value="${url}" class="img-url" style="flex:1;"><button type="button" class="btn-danger btn-small" onclick="this.parentElement.remove()">X</button>`; document.getElementById('images-list').appendChild(div); }
 function addColorRow(name = '', hex = '#000000', price = '') { const div = document.createElement('div'); div.className = 'dynamic-row'; div.innerHTML = `<input type="text" placeholder="اسم اللون" value="${name}" class="c-name" style="flex:1;"><input type="color" value="${hex}" class="c-hex" style="width:40px;padding:0;"><input type="number" placeholder="سعر +" value="${price}" class="c-price" style="width:70px;"><button type="button" class="btn-danger btn-small" onclick="this.parentElement.remove()">X</button>`; document.getElementById('colors-list').appendChild(div); }
 
@@ -127,7 +142,7 @@ async function saveProduct() {
             if (error) throw error;
         }
         clearProductForm(); 
-        await fetchAllData(); // جلب البيانات المحدثة
+        await fetchAllData(); 
         alert('تم الحفظ في السحابة بنجاح!');
     } catch (error) {
         alert('خطأ في الحفظ: ' + error.message);
@@ -138,7 +153,7 @@ function renderProducts() {
     document.getElementById('products-stats').innerText = `إجمالي الأصناف: ${products.length} | إجمالي المخزون: ${products.reduce((s,p) => s + (p.stock||0), 0)}`;
     document.getElementById('products-list').innerHTML = products.map((p, idx) => `
         <tr>
-            <td>${idx+1}</td><td style="font-weight:bold;">${p.name}</td><td>${p.category}</td><td>${p.tiers[0].price} ر.س</td><td>${p.stock}</td>
+            <td>${idx+1}</td><td style="font-weight:bold;">${p.name}</td><td>${p.category}</td><td>${p.tiers[0]?.price || 0} ر.س</td><td>${p.stock}</td>
             <td><span class="status-badge ${p.isActive !== false ? 'status-active' : 'status-inactive'}">${p.isActive !== false ? 'نشط' : 'موقوف'}</span></td>
             <td>
                 <button class="btn-warning btn-small" onclick="editProduct(${p.id})">تعديل</button>
@@ -147,19 +162,11 @@ function renderProducts() {
             </td>
         </tr>`).join(''); 
 }
-function editProduct(id) { const p = products.find(x => x.id === id); clearProductForm(); document.getElementById('edit-p-id').value = p.id; document.getElementById('pName').value = p.name; document.getElementById('pCategory').value = p.category; document.getElementById('pPrice').value = p.tiers[0].price; document.getElementById('pStock').value = p.stock || 0; if(p.images) p.images.forEach(url => addImageRow(url)); if(p.colors) p.colors.forEach(c => addColorRow(c.name, c.hex, c.extraPrice)); document.getElementById('product-form-title').innerText = 'تعديل المنتج'; window.scrollTo(0,0); }
-async function toggleProduct(id, currentStatus) { 
-    await supabaseClient.from('products').update({ "isActive": !currentStatus }).eq('id', id);
-    await fetchAllData();
-}
-async function deleteProduct(id) { 
-    if(confirm('حذف المنتج؟')) { 
-        await supabaseClient.from('products').delete().eq('id', id);
-        await fetchAllData();
-    } 
-}
+function editProduct(id) { const p = products.find(x => x.id === id); clearProductForm(); document.getElementById('edit-p-id').value = p.id; document.getElementById('pName').value = p.name; document.getElementById('pCategory').value = p.category; document.getElementById('pPrice').value = p.tiers[0]?.price || 0; document.getElementById('pStock').value = p.stock || 0; if(p.images) p.images.forEach(url => addImageRow(url)); if(p.colors) p.colors.forEach(c => addColorRow(c.name, c.hex, c.extraPrice)); document.getElementById('product-form-title').innerText = 'تعديل المنتج'; window.scrollTo(0,0); }
+async function toggleProduct(id, currentStatus) { await supabaseClient.from('products').update({ "isActive": !currentStatus }).eq('id', id); await fetchAllData(); }
+async function deleteProduct(id) { if(confirm('حذف المنتج؟')) { await supabaseClient.from('products').delete().eq('id', id); await fetchAllData(); } }
 
-// ================= التجار =================
+// --- التجار ---
 async function saveMerchant() {
     const id = document.getElementById('edit-m-id').value, code = document.getElementById('mCode').value, name = document.getElementById('mName').value, limit = Number(document.getElementById('mLimit').value);
     if(!name || !limit) return alert('الاسم والحد مطلوبان');
@@ -188,7 +195,7 @@ function renderMerchants() {
         </tr>`).join(''); 
 }
 
-// ================= الشركة =================
+// --- الشركة ---
 async function saveCompany() { 
     const updatedCompany = { 
         name: document.getElementById('cName').value, 
@@ -207,7 +214,7 @@ function loadCompany() {
     document.getElementById('cPhone').value = company.phone || ''; document.getElementById('cWhatsApp').value = company.whatsapp || ''; document.getElementById('cEmail').value = company.email || ''; document.getElementById('cAddress').value = company.address || ''; 
 }
 
-// ================= البنوك =================
+// --- البنوك ---
 async function saveBank() { const b = document.getElementById('bBank').value; if(!b) return; await supabaseClient.from('banks').insert([{ bank:b, acc:document.getElementById('bAccount').value, iban:document.getElementById('bIBAN').value, "isActive":true }]); await fetchAllData(); }
 async function toggleBank(id, status) { await supabaseClient.from('banks').update({ "isActive": !status }).eq('id', id); await fetchAllData(); }
 async function deleteBank(id) { await supabaseClient.from('banks').delete().eq('id', id); await fetchAllData(); }
@@ -216,7 +223,7 @@ function renderBanks() {
     document.getElementById('banks-list').innerHTML = banks.map((b, idx) => `<tr><td>${idx+1}</td><td>${b.bank}</td><td>${b.acc}</td><td>${b.iban}</td><td><span class="status-badge ${b.isActive?'status-active':'status-inactive'}">${b.isActive?'نشط':'موقوف'}</span></td><td><button class="${b.isActive?'btn-danger':'btn-success'} btn-small" onclick="toggleBank(${b.id}, ${b.isActive})">${b.isActive?'توقيف':'تفعيل'}</button><button class="btn-danger btn-small" onclick="deleteBank(${b.id})">حذف</button></td></tr>`).join(''); 
 }
 
-// ================= التوصيل =================
+// --- التوصيل ---
 async function saveDeliveryCo() { 
     const id = document.getElementById('edit-dc-id').value, name = document.getElementById('dcName').value, fee = document.getElementById('dcFee').value, time = document.getElementById('dcTime').value;
     if(!name || !fee) return alert('ملء الحقول مطلوب');
@@ -270,7 +277,6 @@ function renderDelivery() {
 
 // التقارير
 function renderReports() {
-    // المبيعات الحقيقية ستأتي لاحقاً من جدول الطلبات
     document.getElementById('total-sales').innerText = "0"; 
     document.getElementById('total-orders').innerText = "0";
     document.getElementById('stock-report-body').innerHTML = products.map((p, index) => `<tr><td>${index + 1}</td><td style="font-weight:bold;">${p.name}</td><td>${p.stock || 0}</td></tr>`).join('');
@@ -305,7 +311,7 @@ function printTable(tableId) {
     setTimeout(() => { printWindow.print(); printWindow.close(); }, 500);
 }
 
-function openDetailReport(type) { /* سيتم تحديثها لاحقاً بالطلبات الحقيقية */ }
+function openDetailReport(type) { }
 function closeDetailReport() { document.getElementById('detail-report-screen').classList.add('hidden'); }
 
 function saveAuthSettings() { 
