@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+@font-face { font-family: 'Sakkal Majalla'; src: local('Sakkal Majalla'), local('Majalla'); }
+
+* { box-sizing: border-box; font-family: 'Sakkal Majalla', 'Cairo', sans-serif; }
+body { background-color: #F1EADB; margin: 0; padding: 0; color: #4E1F2F; }
+
+.header { background-color: #4E1F2F; color: #A58750; padding: 15px 20px; text-align: center; font-size: 24px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #A58750; }
+.logout-btn { background: transparent; border: 1px solid #A58750; color: #A58750; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+
+.tabs { display: flex; background-color: #3B1522; overflow-x: auto; }
+.tab { flex: 0 0 auto; padding: 14px 24px; color: #A58750; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.3s; }
+.tab.active { background-color: #4E1F2F; color: #F1EADB; font-weight: 800; border-top: 3px solid #A58750; }
+
+.container { padding: 20px; max-width: 900px; margin: auto; }
+.card { background: #F1EADB; border-radius: 8px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(78, 31, 47, 0.1); border: 1px solid #A58750; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; background: #E8DFC8; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; border: 1px solid #A58750; }
+.toolbar-stats { font-weight: bold; color: #4E1F2F; font-size: 15px; }
+
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 15px; color: #4E1F2F; }
+input, select { width: 100%; padding: 12px; border: 1px solid #A58750; border-radius: 6px; font-size: 15px; outline: none; background: #F1EADB; color: #4E1F2F; }
+input:focus { border-color: #4E1F2F; background: #FFF9F0; }
+button { padding: 12px 20px; background-color: #4E1F2F; color: #A58750; border: 1px solid #A58750; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s;}
+button:hover { background-color: #3B1522; }
+.btn-full { width: 100%; padding: 14px; font-weight: 700; }
+.btn-warning { background-color: #A58750; color: #4E1F2F; border: none; }
+.btn-danger { background-color: #7A1C1C; color: #F1EADB; border: none; }
+.btn-success { background-color: #1B5E20; color: #FFF; border: none; }
+.btn-small { padding: 6px 10px; font-size: 12px; border-radius: 4px; margin-right: 3px; margin-bottom: 3px; }
+.btn-add { background-color: #E8DFC8; color: #4E1F2F; border: 1px dashed #A58750; margin-bottom: 15px; font-weight: bold; }
+
+.list-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #D5C8B3; flex-wrap: wrap; gap: 10px; }
+.list-item:last-child { border-bottom: none; }
+.item-details { font-size: 14px; color: #4E1F2F; opacity: 0.8; margin-top: 4px; line-height: 1.6; }
+h3 { margin-top: 0; color: #4E1F2F; border-bottom: 2px solid #A58750; padding-bottom: 10px; font-size: 22px; margin-bottom: 20px; font-weight: 700;}
+
+.variation-block { background: #E8DFC8; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px dashed #A58750; }
+.dynamic-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+.dynamic-row input { margin-bottom: 0; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+.kpi-card { background: #F1EADB; padding: 25px; border-radius: 8px; text-align: right; box-shadow: 0 2px 10px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s; border-right: 5px solid #4E1F2F; border: 1px solid #A58750; }
+.kpi-card:hover { box-shadow: 0 4px 15px rgba(78, 31, 47, 0.2); transform: translateY(-2px); }
+.kpi-value { font-size: 32px; font-weight: 800; color: #4E1F2F; font-family: 'Montserrat', sans-serif; }
+.kpi-label { font-size: 15px; color: #4E1F2F; margin-top: 8px; font-weight: 600; }
+
+.hidden { display: none !important; }
+
+#login-screen { 
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background-image: url('Door.jpg'); background-size: cover; background-position: center; 
+    display: flex; justify-content: center; align-items: center; z-index: 2000; 
+}
+
+.login-card { 
+    background: rgba(241, 234, 219, 0.4); backdrop-filter: blur(10px); 
+    padding: 40px 30px; border-radius: 12px; width: 100%; max-width: 400px; 
+    text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 2px solid #A58750; 
+}
+.login-logo { width: 150px; height: auto; margin-bottom: 15px; }
+
+/* صندوق البصمة الجديد */
+.bio-box-settings {
+    border: 2px dashed #A58750; border-radius: 10px; padding: 20px; text-align: center;
+    cursor: pointer; background: #F1EADB; transition: 0.3s; margin-bottom: 15px;
+}
+.bio-box-settings:hover { background: #E8DFC8; }
+.bio-box-settings svg { width: 50px; height: 50px; fill: #4E1F2F; margin-bottom: 10px; }
+.bio-status-text { font-weight: bold; color: #4E1F2F; }
+
+.error-msg { color: #F1EADB; font-size: 14px; margin-top: 10px; display: none; background: #7A1C1C; padding: 10px; border-radius: 6px; font-weight: bold; }
+
+.detail-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #F1EADB; z-index: 1000; overflow-y: auto; display: flex; flex-direction: column; }
+.detail-header { background: #4E1F2F; color: #A58750; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid #A58750; }
+.back-btn { background: #A58750; color: #4E1F2F; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px; }
+.detail-content { padding: 20px; max-width: 1000px; margin: auto; width: 100%; }
+.table-responsive { overflow-x: auto; background: #F1EADB; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #A58750; }
+table { width: 100%; border-collapse: collapse; min-width: 700px; }
+th, td { padding: 12px 15px; text-align: right; border-bottom: 1px solid #D5C8B3; font-size: 15px; }
+th { background: #E8DFC8; color: #4E1F2F; font-weight: bold; border-bottom: 2px solid #A58750; white-space: nowrap; }
+.status-badge { padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: bold; }
+.status-active { background: #A7F3D0; color: #065F46; }
+.status-inactive { background: #FECACA; color: #991B1B; }
