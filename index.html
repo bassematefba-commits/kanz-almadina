@@ -10,6 +10,7 @@
         .onyx-btn { background-color: #0ea5e9; color: white; padding: 8px; border-radius: 5px; border: none; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 10px; width: 100%;}
         .onyx-btn:hover { background-color: #0284c7; }
         .image-preview { width: 50px; height: 50px; object-fit: cover; border-radius: 5px; border: 1px solid #A58750; margin-left: 10px; }
+        #db-error-msg { background-color: #fee2e2; color: #991b1b; padding: 10px; border-radius: 5px; margin-bottom: 15px; display: none; font-weight: bold; text-align: center; }
     </style>
 </head>
 <body>
@@ -41,6 +42,9 @@
         </div>
 
         <div class="container">
+            <!-- شريط الأخطاء -->
+            <div id="db-error-msg"></div>
+
             <!-- 1. المنتجات -->
             <div id="products-section" class="hidden">
                 <div class="toolbar">
@@ -265,13 +269,19 @@
                 </div>
             </div>
 
-            <!-- 6. التقارير -->
+            <!-- 6. التقارير (تم دمج التقارير القديمة والجديدة) -->
             <div id="reports-section">
                 <div class="toolbar">
-                    <div class="toolbar-stats">ملخص الأداء المالي</div>
-                    <button class="btn-warning btn-small" onclick="printTable('reports')">تصدير التقرير PDF 🖨️</button>
+                    <div class="toolbar-stats">ملخص الأداء المالي والعملياتي</div>
                 </div>
-                <div class="kpi-grid">
+                <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <!-- تقارير الطلبات (القديمة) -->
+                    <div class="kpi-card" onclick="openDetailReport('sales')"><div class="kpi-value" id="kpi-sales" style="color:#1B5E20;">0</div><div class="kpi-label">إجمالي المبيعات (ر.س)</div></div>
+                    <div class="kpi-card" onclick="openDetailReport('orders')"><div class="kpi-value" id="kpi-orders">0</div><div class="kpi-label">إجمالي الطلبات</div></div>
+                    <div class="kpi-card" onclick="openDetailReport('pending')"><div class="kpi-value" id="kpi-pending" style="color:#d97706;">0</div><div class="kpi-label">قيد التوصيل</div></div>
+                    <div class="kpi-card" onclick="openDetailReport('returns')"><div class="kpi-value" id="kpi-returns" style="color:#dc2626;">0</div><div class="kpi-label">المرتجعات</div></div>
+                    
+                    <!-- تقارير البيانات الأساسية (الجديدة) -->
                     <div class="kpi-card" onclick="openDetailReport('products')"><div class="kpi-value" id="kpi-products">0</div><div class="kpi-label">إجمالي الأصناف</div></div>
                     <div class="kpi-card" onclick="openDetailReport('merchants')"><div class="kpi-value" id="kpi-merchants">0</div><div class="kpi-label">إجمالي التجار</div></div>
                     <div class="kpi-card" onclick="openDetailReport('banks')"><div class="kpi-value" id="kpi-banks">0</div><div class="kpi-label">الحسابات البنكية</div></div>
@@ -279,7 +289,7 @@
                 </div>
             </div>
 
-            <!-- 7. الإعدادات (بدون بصمة) -->
+            <!-- 7. الإعدادات -->
             <div id="settings-section" class="hidden">
                 <div class="card">
                     <h3>إعدادات الأمان</h3>
