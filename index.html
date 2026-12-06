@@ -33,19 +33,14 @@
         
         <div class="tabs">
             <div class="tab" onclick="switchTab('products', event)">المنتجات</div>
-            <div class="tab" onclick="switchTab('merchants', event)">التجار (الآجل)</div>
-            <div class="tab" onclick="switchTab('company', event)">بيانات الشركة</div>
-            <div class="tab" onclick="switchTab('banks', event)">الحسابات البنكية</div>
-            <div class="tab" onclick="switchTab('delivery', event)">التوصيل والشحن</div>
-            <div class="tab active" onclick="switchTab('reports', event)">التقارير</div>
+            <div class="tab" onclick="switchTab('reports', event)">التقارير</div>
             <div class="tab" onclick="switchTab('settings', event)">الإعدادات</div>
         </div>
 
         <div class="container">
-            <!-- شريط الأخطاء -->
             <div id="db-error-msg"></div>
 
-            <!-- 1. المنتجات -->
+            <!-- المنتجات -->
             <div id="products-section" class="hidden">
                 <div class="toolbar">
                     <div class="toolbar-stats" id="products-stats">إجمالي الأصناف: 0</div>
@@ -55,31 +50,14 @@
                     <h3 id="product-form-title">إضافة منتج جديد</h3>
                     <input type="hidden" id="edit-p-id">
                     
-                    <button class="onyx-btn" onclick="pullOnyxProduct()">⬇️ سحب بيانات الصنف من أونكس</button>
-
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group">
-                            <label>كود الصنف <span class="required-star">*</span></label>
-                            <input type="text" id="pCode" list="product-code-list" placeholder="ابحث بالكود...">
-                            <datalist id="product-code-list"></datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>اسم المنتج <span class="required-star">*</span></label>
-                            <input type="text" id="pName" list="product-name-list" placeholder="ابحث بالاسم...">
-                            <datalist id="product-name-list"></datalist>
-                        </div>
+                        <div class="form-group"><label>كود الصنف <span class="required-star">*</span></label><input type="text" id="pCode"></div>
+                        <div class="form-group"><label>اسم المنتج <span class="required-star">*</span></label><input type="text" id="pName"></div>
                     </div>
                     
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group">
-                            <label>القسم <span class="required-star">*</span></label>
-                            <input type="text" id="pCategory" list="category-list" placeholder="القسم">
-                            <datalist id="category-list"></datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>وحدة الصنف <span class="required-star">*</span></label>
-                            <input type="text" id="pUnit" placeholder="حبة، كرتون، كجم...">
-                        </div>
+                        <div class="form-group"><label>القسم <span class="required-star">*</span></label><input type="text" id="pCategory"></div>
+                        <div class="form-group"><label>وحدة الصنف <span class="required-star">*</span></label><input type="text" id="pUnit" placeholder="حبة، كرتون..."></div>
                     </div>
 
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
@@ -87,209 +65,81 @@
                         <div class="form-group"><label>الكمية الإجمالية <span class="required-star">*</span></label><input type="number" id="pStock"></div>
                     </div>
 
+                    <div class="form-group"><label>وصف المنتج</label><input type="text" id="pDesc" placeholder="وصف قصير للمنتج"></div>
+
                     <div class="variation-block">
                         <label>صور المنتج (من الجهاز) <span class="required-star">*</span></label>
                         <div id="images-list"></div>
                         <button type="button" class="btn-small btn-add" onclick="addImageRow()">+ إضافة صورة</button>
                     </div>
+
+                    <!-- الألوان -->
                     <div class="variation-block">
                         <label>الألوان</label><div id="colors-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addColorRow()">+ إضافة لون</button>
+                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('colors-list', 'c-name', 'color', 'c-price')">+ إضافة لون</button>
                     </div>
+
+                    <!-- المقاسات -->
+                    <div class="variation-block">
+                        <label>المقاسات</label><div id="sizes-list"></div>
+                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('sizes-list', 's-name', 'text', 's-price')">+ إضافة مقاس</button>
+                    </div>
+
+                    <!-- السماكة -->
+                    <div class="variation-block">
+                        <label>السماكة</label><div id="thickness-list"></div>
+                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('thickness-list', 't-name', 'text', 't-price')">+ إضافة سماكة</button>
+                    </div>
+
+                    <!-- الخامة -->
+                    <div class="variation-block">
+                        <label>نوع الخامة</label><div id="material-list"></div>
+                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('material-list', 'm-name', 'text', 'm-price')">+ إضافة خامة</button>
+                    </div>
+
+                    <!-- العروض -->
+                    <div class="variation-block">
+                        <label>العروض الترويجية</label><div id="offers-list"></div>
+                        <button type="button" class="btn-small btn-add" onclick="addOfferRow()">+ إضافة عرض</button>
+                    </div>
+
+                    <!-- الإضافات -->
+                    <div class="variation-block">
+                        <label>الملحقات والإضافات</label><div id="accessories-list"></div>
+                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('accessories-list', 'a-name', 'text', 'a-price')">+ إضافة ملحق</button>
+                    </div>
+
+                    <!-- التعبئة -->
+                    <div class="variation-block">
+                        <label>تفاصيل التعبئة والتغليف</label>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+                            <input type="text" id="pkgPieceDims" placeholder="أبعاد الحبة (سم)">
+                            <input type="text" id="pkgPieceWeight" placeholder="وزن الحبة (جرام)">
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <input type="number" id="pkgCartonQty" placeholder="عدد الحبات بالكرتون">
+                            <input type="text" id="pkgCartonWeight" placeholder="وزن الكرتون (كجم)">
+                        </div>
+                    </div>
+
                     <button class="btn-full" onclick="saveProduct()">حفظ المنتج</button>
                 </div>
                 <div class="card">
                     <h3>المنتجات الحالية</h3>
                     <div class="table-responsive">
-                        <table id="products-table"><thead><tr><th>م</th><th>الكود</th><th>المنتج</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="products-list"></tbody></table>
+                        <table id="products-table"><thead><tr><th>م</th><th>الكود</th><th>المنتج</th><th>السعر</th><th>المخزون</th><th>إجراءات</th></tr></thead><tbody id="products-list"></tbody></table>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. التجار -->
-            <div id="merchants-section" class="hidden">
-                <div class="toolbar">
-                    <div class="toolbar-stats" id="merchants-stats">إجمالي التجار: 0</div>
-                    <button class="btn-warning btn-small" onclick="printTable('merchants')">تصدير الجدول PDF 🖨️</button>
-                </div>
-                <div class="card">
-                    <h3 id="merchant-form-title">إضافة تاجر جديد</h3>
-                    <input type="hidden" id="edit-m-id">
-                    
-                    <button class="onyx-btn" onclick="pullOnyxMerchant()">⬇️ سحب بيانات التاجر من أونكس</button>
-
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group">
-                            <label>كود التاجر <span class="required-star">*</span></label>
-                            <input type="text" id="mCode" list="merchant-code-list" placeholder="ابحث بالكود...">
-                            <datalist id="merchant-code-list"></datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>اسم المؤسسة <span class="required-star">*</span></label>
-                            <input type="text" id="mName" list="merchant-list" placeholder="ابحث بالاسم...">
-                            <datalist id="merchant-list"></datalist>
-                        </div>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>الحد الائتماني <span class="required-star">*</span></label><input type="number" id="mLimit"></div>
-                        <div class="form-group"><label>السجل التجاري <span class="required-star">*</span></label><input type="text" id="mCR"></div>
-                    </div>
-                    <div class="form-group"><label>الجوال <span class="required-star">*</span></label><input type="text" id="mPhone"></div>
-                    <button class="btn-full" onclick="saveMerchant()">حفظ التاجر</button>
-                </div>
-                <div class="card">
-                    <h3>قائمة التجار</h3>
-                    <div class="table-responsive">
-                        <table id="merchants-table"><thead><tr><th>م</th><th>الكود</th><th>المؤسسة</th><th>الحد الائتماني</th><th>الجوال</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="merchants-list"></tbody></table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. بيانات الشركة -->
-            <div id="company-section" class="hidden">
-                <div class="card">
-                    <h3>بيانات الشركة والشعار</h3>
-                    <div class="form-group">
-                        <label>شعار التطبيق (صورة)</label>
-                        <input type="file" id="cLogoFile" accept="image/*" onchange="handleLogoUpload(event)" style="display:none;">
-                        <button type="button" class="btn-warning" onclick="document.getElementById('cLogoFile').click()">استعراض ورفع الشعار</button>
-                        <input type="hidden" id="cLogoUrl">
-                        <div style="margin-top:10px;"><img id="logoPreview" src="Logo.jpeg" style="max-height: 80px; border:1px solid #A58750; padding:5px; display:block;"></div>
-                    </div>
-                    <div class="form-group"><label>اسم الشركة <span class="required-star">*</span></label><input type="text" id="cName"></div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>السجل التجاري</label><input type="text" id="cCR"></div>
-                        <div class="form-group"><label>الرقم الضريبي</label><input type="text" id="cVAT"></div>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>رقم الهاتف <span class="required-star">*</span></label><input type="text" id="cPhone"></div>
-                        <div class="form-group"><label>رقم الواتساب</label><input type="text" id="cWhatsApp"></div>
-                    </div>
-                    <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="cEmail"></div>
-                    <div class="form-group"><label>العنوان</label><input type="text" id="cAddress"></div>
-                    <button class="btn-full" onclick="saveCompany()">حفظ البيانات</button>
-                </div>
-            </div>
-
-            <!-- 4. البنوك -->
-            <div id="banks-section" class="hidden">
-                <div class="toolbar">
-                    <div class="toolbar-stats" id="banks-stats">إجمالي الحسابات: 0</div>
-                    <button class="btn-warning btn-small" onclick="printTable('banks')">تصدير الجدول PDF 🖨️</button>
-                </div>
-                <div class="card">
-                    <h3>إضافة حساب بنكي</h3>
-                    
-                    <button class="onyx-btn" onclick="pullOnyxBank()">⬇️ سحب بيانات البنك من أونكس</button>
-
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group">
-                            <label>كود البنك <span class="required-star">*</span></label>
-                            <input type="text" id="bCode" list="bank-code-list" placeholder="ابحث بالكود...">
-                            <datalist id="bank-code-list"></datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>اسم البنك <span class="required-star">*</span></label>
-                            <input type="text" id="bBank" list="bank-list" placeholder="ابحث بالاسم...">
-                            <datalist id="bank-list"></datalist>
-                        </div>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>اسم صاحب الحساب <span class="required-star">*</span></label><input type="text" id="bAccount"></div>
-                        <div class="form-group"><label>عملة الحساب <span class="required-star">*</span></label><input type="text" id="bCurrency" placeholder="SAR, USD, YER..."></div>
-                    </div>
-                    <div class="form-group"><label>رقم الآيبان <span class="required-star">*</span></label><input type="text" id="bIBAN"></div>
-                    <button class="btn-full" onclick="saveBank()">حفظ الحساب</button>
-                </div>
-                <div class="card">
-                    <h3>الحسابات</h3>
-                    <div class="table-responsive">
-                        <table id="banks-table"><thead><tr><th>م</th><th>الكود</th><th>البنك</th><th>صاحب الحساب</th><th>العملة</th><th>الآيبان</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="banks-list"></tbody></table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. التوصيل -->
-            <div id="delivery-section" class="hidden">
-                <div class="toolbar">
-                    <div class="toolbar-stats" id="delivery-stats"></div>
-                    <button class="btn-warning btn-small" onclick="printTable('delivery')">تصدير الجدول PDF 🖨️</button>
-                </div>
-                <div class="card">
-                    <h3 id="dc-form-title">إضافة شركة شحن</h3>
-                    <input type="hidden" id="edit-dc-id">
-                    
-                    <button class="onyx-btn" onclick="pullOnyxDelivery()">⬇️ سحب بيانات الشركة من أونكس</button>
-
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group">
-                            <label>كود الشركة <span class="required-star">*</span></label>
-                            <input type="text" id="dcCode" list="delivery-code-list" placeholder="ابحث...">
-                            <datalist id="delivery-code-list"></datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>اسم الشركة <span class="required-star">*</span></label>
-                            <input type="text" id="dcName" list="delivery-name-list" placeholder="ابحث...">
-                            <datalist id="delivery-name-list"></datalist>
-                        </div>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>الرسوم <span class="required-star">*</span></label><input type="number" id="dcFee"></div>
-                        <div class="form-group"><label>المدة <span class="required-star">*</span></label><input type="text" id="dcTime"></div>
-                    </div>
-                    <div class="form-group"><label>بيانات التواصل <span class="required-star">*</span></label><input type="text" id="dcContact" placeholder="رقم الهاتف أو البريد"></div>
-                    <button class="btn-full" onclick="saveDeliveryCo()">حفظ الشركة</button>
-                </div>
-                <div class="card">
-                    <h3 id="driver-form-title">إضافة مندوب توصيل</h3>
-                    <input type="hidden" id="edit-driver-id">
-                    
-                    <button class="onyx-btn" onclick="pullOnyxDriver()">⬇️ سحب بيانات المندوب من أونكس</button>
-
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group">
-                            <label>كود المندوب <span class="required-star">*</span></label>
-                            <input type="text" id="driverCode" list="driver-code-list" placeholder="ابحث...">
-                            <datalist id="driver-code-list"></datalist>
-                        </div>
-                        <div class="form-group">
-                            <label>اسم المندوب <span class="required-star">*</span></label>
-                            <input type="text" id="driverName" list="driver-name-list" placeholder="ابحث...">
-                            <datalist id="driver-name-list"></datalist>
-                        </div>
-                    </div>
-                    <div class="form-group"><label>الجوال <span class="required-star">*</span></label><input type="text" id="driverPhone"></div>
-                    <button class="btn-full" onclick="saveDriver()">حفظ المندوب</button>
-                </div>
-                <div class="card">
-                    <h3>القائمة</h3>
-                    <div class="table-responsive">
-                        <table id="delivery-table"><thead><tr><th>النوع</th><th>الكود</th><th>الاسم</th><th>التفاصيل</th><th>التواصل</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="delivery-list"></tbody></table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6. التقارير (تم دمج التقارير القديمة والجديدة) -->
-            <div id="reports-section">
-                <div class="toolbar">
-                    <div class="toolbar-stats">ملخص الأداء المالي والعملياتي</div>
-                </div>
-                <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr);">
-                    <!-- تقارير الطلبات (القديمة) -->
-                    <div class="kpi-card" onclick="openDetailReport('sales')"><div class="kpi-value" id="kpi-sales" style="color:#1B5E20;">0</div><div class="kpi-label">إجمالي المبيعات (ر.س)</div></div>
-                    <div class="kpi-card" onclick="openDetailReport('orders')"><div class="kpi-value" id="kpi-orders">0</div><div class="kpi-label">إجمالي الطلبات</div></div>
-                    <div class="kpi-card" onclick="openDetailReport('pending')"><div class="kpi-value" id="kpi-pending" style="color:#d97706;">0</div><div class="kpi-label">قيد التوصيل</div></div>
-                    <div class="kpi-card" onclick="openDetailReport('returns')"><div class="kpi-value" id="kpi-returns" style="color:#dc2626;">0</div><div class="kpi-label">المرتجعات</div></div>
-                    
-                    <!-- تقارير البيانات الأساسية (الجديدة) -->
+            <!-- التقارير -->
+            <div id="reports-section" class="active">
+                <div class="kpi-grid">
                     <div class="kpi-card" onclick="openDetailReport('products')"><div class="kpi-value" id="kpi-products">0</div><div class="kpi-label">إجمالي الأصناف</div></div>
-                    <div class="kpi-card" onclick="openDetailReport('merchants')"><div class="kpi-value" id="kpi-merchants">0</div><div class="kpi-label">إجمالي التجار</div></div>
-                    <div class="kpi-card" onclick="openDetailReport('banks')"><div class="kpi-value" id="kpi-banks">0</div><div class="kpi-label">الحسابات البنكية</div></div>
-                    <div class="kpi-card" onclick="openDetailReport('delivery')"><div class="kpi-value" id="kpi-delivery">0</div><div class="kpi-label">شركات ومندوبين</div></div>
                 </div>
             </div>
 
-            <!-- 7. الإعدادات -->
+            <!-- الإعدادات -->
             <div id="settings-section" class="hidden">
                 <div class="card">
                     <h3>إعدادات الأمان</h3>
@@ -301,7 +151,6 @@
         </div>
     </div>
 
-    <!-- شاشة التقارير المفصلة -->
     <div id="detail-report-screen" class="detail-overlay hidden">
         <div class="detail-header">
             <button class="back-btn" onclick="closeDetailReport()">رجوع</button>
@@ -309,13 +158,7 @@
             <button class="btn-warning" onclick="printTable('detail-report')">تصدير PDF 🖨️</button>
         </div>
         <div class="detail-content">
-            <div class="table-responsive">
-                <table id="detail-report-table">
-                    <thead id="detail-report-thead"></thead>
-                    <tbody id="detail-table-body"></tbody>
-                    <tfoot id="detail-report-tfoot"></tfoot>
-                </table>
-            </div>
+            <div class="table-responsive"><table id="detail-report-table"><thead id="detail-report-thead"></thead><tbody id="detail-table-body"></tbody><tfoot id="detail-report-tfoot"></tfoot></table></div>
         </div>
     </div>
 
