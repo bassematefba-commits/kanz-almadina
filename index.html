@@ -26,7 +26,7 @@
         
         <div class="tabs">
             <div class="tab" onclick="switchTab('products', event)">المنتجات</div>
-            <div class="tab" onclick="switchTab('reports', event)">التقارير</div>
+            <div class="tab active" onclick="switchTab('reports', event)">التقارير</div>
             <div class="tab" onclick="switchTab('payment', event)">إعدادات الدفع</div>
             <div class="tab" onclick="switchTab('settings', event)">الإعدادات</div>
         </div>
@@ -34,37 +34,38 @@
         <div class="container">
             <div id="db-error-msg"></div>
 
-            <!-- المنتجات (تم اختصارها للتركيز على الدفع) -->
+            <!-- المنتجات -->
             <div id="products-section" class="hidden">
+                <div class="card"><h3>المنتجات</h3><p>إدارة المنتجات...</p></div>
+            </div>
+
+            <!-- التقارير (المحدثة) -->
+            <div id="reports-section">
+                <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-sales">0</div><div class="kpi-label">إجمالي المبيعات</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-orders">0</div><div class="kpi-label">إجمالي الطلبات</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-pending" style="color:#d97706;">0</div><div class="kpi-label">قيد الانتظار</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-paid" style="color:#1B5E20;">0</div><div class="kpi-label">طلبات مدفوعة</div></div>
+                </div>
                 <div class="card">
-                    <h3>المنتجات</h3>
-                    <p>إدارة المنتجات...</p>
+                    <h3>أحدث الطلبات</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>م</th><th>رقم الطلب</th><th>العميل</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+                            <tbody id="orders-table-body"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <!-- التقارير -->
-            <div id="reports-section" class="active">
-                <div class="card"><h3>التقارير</h3></div>
-            </div>
-
-            <!-- إعدادات الدفع (الجديد) -->
+            <!-- إعدادات الدفع -->
             <div id="payment-section" class="hidden">
                 <div class="card">
-                    <h3>ربط بوابة الدفع (Moyasar / HyperPay)</h3>
-                    <div class="settings-info">هذه المفاتيح تُحفظ في قاعدة البيانات، ويستخدمها السيرفر لإنشاء روابط الدفع الآمنة.</div>
-                    
-                    <div class="form-group">
-                        <label>بوابة الدفع</label>
-                        <select id="pay-provider">
-                            <option value="moyasar">Moyasar (ميسر)</option>
-                            <option value="hyperpay">HyperPay</option>
-                            <option value="tap">Tap Payments</option>
-                        </select>
-                    </div>
-                    <div class="form-group"><label>Publishable Key (المفتاح العام)</label><input type="text" id="pay-pub-key" placeholder="pk_test_..."></div>
-                    <div class="form-group"><label>Secret Key (المفتاح السري)</label><input type="password" id="pay-sec-key" placeholder="sk_test_..."></div>
-                    
-                    <button class="btn-full" onclick="savePaymentSettings()">حفظ مفاتيح الدفع</button>
+                    <h3>ربط بوابة الدفع</h3>
+                    <div class="form-group"><label>بوابة الدفع</label><select id="pay-provider"><option value="moyasar">Moyasar</option></select></div>
+                    <div class="form-group"><label>Publishable Key</label><input type="text" id="pay-pub-key"></div>
+                    <div class="form-group"><label>Secret Key</label><input type="password" id="pay-sec-key"></div>
+                    <button class="btn-full" onclick="savePaymentSettings()">حفظ المفاتيح</button>
                 </div>
             </div>
 
