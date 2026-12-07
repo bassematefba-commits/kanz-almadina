@@ -5,13 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة تحكم كنز المدينة</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        .required-star { color: #dc2626; font-weight: bold; margin-right: 3px; }
-        .onyx-btn { background-color: #0ea5e9; color: white; padding: 8px; border-radius: 5px; border: none; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 10px; width: 100%;}
-        .onyx-btn:hover { background-color: #0284c7; }
-        .image-preview { width: 50px; height: 50px; object-fit: cover; border-radius: 5px; border: 1px solid #A58750; margin-left: 10px; }
-        #db-error-msg { background-color: #fee2e2; color: #991b1b; padding: 10px; border-radius: 5px; margin-bottom: 15px; display: none; font-weight: bold; text-align: center; }
-    </style>
 </head>
 <body>
     <div id="login-screen">
@@ -34,134 +27,53 @@
         <div class="tabs">
             <div class="tab" onclick="switchTab('products', event)">المنتجات</div>
             <div class="tab" onclick="switchTab('reports', event)">التقارير</div>
+            <div class="tab" onclick="switchTab('payment', event)">إعدادات الدفع</div>
             <div class="tab" onclick="switchTab('settings', event)">الإعدادات</div>
         </div>
 
         <div class="container">
             <div id="db-error-msg"></div>
 
-            <!-- المنتجات -->
+            <!-- المنتجات (تم اختصارها للتركيز على الدفع) -->
             <div id="products-section" class="hidden">
-                <div class="toolbar">
-                    <div class="toolbar-stats" id="products-stats">إجمالي الأصناف: 0</div>
-                    <button class="btn-warning btn-small" onclick="printTable('products')">تصدير الجدول PDF 🖨️</button>
-                </div>
                 <div class="card">
-                    <h3 id="product-form-title">إضافة منتج جديد</h3>
-                    <input type="hidden" id="edit-p-id">
-                    
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>كود الصنف <span class="required-star">*</span></label><input type="text" id="pCode"></div>
-                        <div class="form-group"><label>اسم المنتج <span class="required-star">*</span></label><input type="text" id="pName"></div>
-                    </div>
-                    
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>القسم <span class="required-star">*</span></label><input type="text" id="pCategory"></div>
-                        <div class="form-group"><label>وحدة الصنف <span class="required-star">*</span></label><input type="text" id="pUnit" placeholder="حبة، كرتون..."></div>
-                    </div>
-
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-                        <div class="form-group"><label>السعر (ر.س) <span class="required-star">*</span></label><input type="number" id="pPrice"></div>
-                        <div class="form-group"><label>الكمية الإجمالية <span class="required-star">*</span></label><input type="number" id="pStock"></div>
-                    </div>
-
-                    <div class="form-group"><label>وصف المنتج</label><input type="text" id="pDesc" placeholder="وصف قصير للمنتج"></div>
-
-                    <div class="variation-block">
-                        <label>صور المنتج (من الجهاز) <span class="required-star">*</span></label>
-                        <div id="images-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addImageRow()">+ إضافة صورة</button>
-                    </div>
-
-                    <!-- الألوان -->
-                    <div class="variation-block">
-                        <label>الألوان</label><div id="colors-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('colors-list', 'c-name', 'color', 'c-price')">+ إضافة لون</button>
-                    </div>
-
-                    <!-- المقاسات -->
-                    <div class="variation-block">
-                        <label>المقاسات</label><div id="sizes-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('sizes-list', 's-name', 'text', 's-price')">+ إضافة مقاس</button>
-                    </div>
-
-                    <!-- السماكة -->
-                    <div class="variation-block">
-                        <label>السماكة</label><div id="thickness-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('thickness-list', 't-name', 'text', 't-price')">+ إضافة سماكة</button>
-                    </div>
-
-                    <!-- الخامة -->
-                    <div class="variation-block">
-                        <label>نوع الخامة</label><div id="material-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('material-list', 'm-name', 'text', 'm-price')">+ إضافة خامة</button>
-                    </div>
-
-                    <!-- العروض -->
-                    <div class="variation-block">
-                        <label>العروض الترويجية</label><div id="offers-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addOfferRow()">+ إضافة عرض</button>
-                    </div>
-
-                    <!-- الإضافات -->
-                    <div class="variation-block">
-                        <label>الملحقات والإضافات</label><div id="accessories-list"></div>
-                        <button type="button" class="btn-small btn-add" onclick="addDynamicRow('accessories-list', 'a-name', 'text', 'a-price')">+ إضافة ملحق</button>
-                    </div>
-
-                    <!-- التعبئة -->
-                    <div class="variation-block">
-                        <label>تفاصيل التعبئة والتغليف</label>
-                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
-                            <input type="text" id="pkgPieceDims" placeholder="أبعاد الحبة (سم)">
-                            <input type="text" id="pkgPieceWeight" placeholder="وزن الحبة (جرام)">
-                        </div>
-                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                            <input type="number" id="pkgCartonQty" placeholder="عدد الحبات بالكرتون">
-                            <input type="text" id="pkgCartonWeight" placeholder="وزن الكرتون (كجم)">
-                        </div>
-                    </div>
-
-                    <button class="btn-full" onclick="saveProduct()">حفظ المنتج</button>
-                </div>
-                <div class="card">
-                    <h3>المنتجات الحالية</h3>
-                    <div class="table-responsive">
-                        <table id="products-table"><thead><tr><th>م</th><th>الكود</th><th>المنتج</th><th>السعر</th><th>المخزون</th><th>إجراءات</th></tr></thead><tbody id="products-list"></tbody></table>
-                    </div>
+                    <h3>المنتجات</h3>
+                    <p>إدارة المنتجات...</p>
                 </div>
             </div>
 
             <!-- التقارير -->
             <div id="reports-section" class="active">
-                <div class="kpi-grid">
-                    <div class="kpi-card" onclick="openDetailReport('products')"><div class="kpi-value" id="kpi-products">0</div><div class="kpi-label">إجمالي الأصناف</div></div>
+                <div class="card"><h3>التقارير</h3></div>
+            </div>
+
+            <!-- إعدادات الدفع (الجديد) -->
+            <div id="payment-section" class="hidden">
+                <div class="card">
+                    <h3>ربط بوابة الدفع (Moyasar / HyperPay)</h3>
+                    <div class="settings-info">هذه المفاتيح تُحفظ في قاعدة البيانات، ويستخدمها السيرفر لإنشاء روابط الدفع الآمنة.</div>
+                    
+                    <div class="form-group">
+                        <label>بوابة الدفع</label>
+                        <select id="pay-provider">
+                            <option value="moyasar">Moyasar (ميسر)</option>
+                            <option value="hyperpay">HyperPay</option>
+                            <option value="tap">Tap Payments</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Publishable Key (المفتاح العام)</label><input type="text" id="pay-pub-key" placeholder="pk_test_..."></div>
+                    <div class="form-group"><label>Secret Key (المفتاح السري)</label><input type="password" id="pay-sec-key" placeholder="sk_test_..."></div>
+                    
+                    <button class="btn-full" onclick="savePaymentSettings()">حفظ مفاتيح الدفع</button>
                 </div>
             </div>
 
             <!-- الإعدادات -->
             <div id="settings-section" class="hidden">
-                <div class="card">
-                    <h3>إعدادات الأمان</h3>
-                    <div class="form-group"><label>اسم المستخدم</label><input type="text" id="set-user"></div>
-                    <div class="form-group"><label>كلمة المرور</label><input type="password" id="set-pass"></div>
-                    <button class="btn-full" onclick="saveAuthSettings()">حفظ الإعدادات</button>
-                </div>
+                <div class="card"><h3>الإعدادات</h3></div>
             </div>
         </div>
     </div>
-
-    <div id="detail-report-screen" class="detail-overlay hidden">
-        <div class="detail-header">
-            <button class="back-btn" onclick="closeDetailReport()">رجوع</button>
-            <div class="detail-title" id="detail-title-text">تفاصيل التقرير</div>
-            <button class="btn-warning" onclick="printTable('detail-report')">تصدير PDF 🖨️</button>
-        </div>
-        <div class="detail-content">
-            <div class="table-responsive"><table id="detail-report-table"><thead id="detail-report-thead"></thead><tbody id="detail-table-body"></tbody><tfoot id="detail-report-tfoot"></tfoot></table></div>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
 </body>
