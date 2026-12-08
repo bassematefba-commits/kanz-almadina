@@ -10,11 +10,11 @@
     <!-- شاشة تسجيل الدخول -->
     <div id="login-screen">
         <div class="login-card">
-            <h2 style="color:#4E1F2F;">لوحة التحكم</h2>
+            <h2 style="color:#4E1F2F; text-align:center;">لوحة التحكم</h2>
             <div class="form-group" style="text-align:right;"><label>اسم المستخدم</label><input type="text" id="login-user" value="admin"></div>
             <div class="form-group" style="text-align:right;"><label>كلمة المرور</label><input type="password" id="login-pass"></div>
             <button class="btn-full" onclick="loginManual()">تسجيل الدخول</button>
-            <div class="error-msg" id="login-error">بيانات الدخول غير صحيحة</div>
+            <div class="error-msg" id="login-error" style="display:none; color:red; margin-top:10px;">بيانات الدخول غير صحيحة</div>
         </div>
     </div>
 
@@ -36,10 +36,29 @@
         </div>
 
         <div class="container">
-            <!-- 1. المنتجات -->
+            <!-- 1. التقارير -->
+            <div id="reports-section">
+                <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-sales">0</div><div class="kpi-label">إجمالي المبيعات</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-orders">0</div><div class="kpi-label">إجمالي الطلبات</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-pending" style="color:#d97706;">0</div><div class="kpi-label">قيد الانتظار</div></div>
+                    <div class="kpi-card"><div class="kpi-value" id="kpi-paid" style="color:#1B5E20;">0</div><div class="kpi-label">طلبات مدفوعة</div></div>
+                </div>
+                <div class="card">
+                    <h3>أحدث الطلبات</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>م</th><th>رقم الطلب</th><th>العميل</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+                            <tbody id="orders-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. المنتجات -->
             <div id="products-section" class="hidden">
                 <div class="card">
-                    <h3 id="product-form-title">إضافة منتج جديد</h3>
+                    <h3>إدارة المنتجات</h3>
                     <input type="hidden" id="edit-p-id">
                     <div class="form-group"><label>اسم المنتج</label><input type="text" id="pName"></div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px;">
@@ -62,52 +81,103 @@
                 </div>
             </div>
 
-            <!-- 2. التقارير (الحقيقية) -->
-            <div id="reports-section">
-                <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr);">
-                    <div class="kpi-card"><div class="kpi-value" id="kpi-sales">0</div><div class="kpi-label">إجمالي المبيعات</div></div>
-                    <div class="kpi-card"><div class="kpi-value" id="kpi-orders">0</div><div class="kpi-label">إجمالي الطلبات</div></div>
-                    <div class="kpi-card"><div class="kpi-value" id="kpi-pending" style="color:#d97706;">0</div><div class="kpi-label">قيد الانتظار</div></div>
-                    <div class="kpi-card"><div class="kpi-value" id="kpi-paid" style="color:#1B5E20;">0</div><div class="kpi-label">طلبات مدفوعة</div></div>
+            <!-- 3. التجار -->
+            <div id="merchants-section" class="hidden">
+                <div class="card">
+                    <h3>إدارة التجار (الدفع الآجل)</h3>
+                    <input type="hidden" id="edit-m-id">
+                    <div class="form-group"><label>اسم المؤسسة/التاجر</label><input type="text" id="mName"></div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <div class="form-group"><label>الحد الائتماني</label><input type="number" id="mLimit"></div>
+                        <div class="form-group"><label>السجل التجاري</label><input type="text" id="mCR"></div>
+                    </div>
+                    <div class="form-group"><label>رقم الجوال</label><input type="text" id="mPhone"></div>
+                    <button class="btn-full" onclick="saveMerchant()">حفظ التاجر</button>
                 </div>
                 <div class="card">
-                    <h3>أحدث الطلبات</h3>
+                    <h3>قائمة التجار</h3>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>م</th><th>رقم الطلب</th><th>العميل</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead>
-                            <tbody id="orders-table-body"></tbody>
+                            <thead><tr><th>م</th><th>الاسم</th><th>الحد الائتماني</th><th>الجوال</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+                            <tbody id="merchants-list"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- 3. التجار -->
-            <div id="merchants-section" class="hidden">
-                <div class="card"><h3>إدارة التجار (الآجل)</h3><p>سيتم إضافتها هنا...</p></div>
-            </div>
-
             <!-- 4. الشركة -->
             <div id="company-section" class="hidden">
-                <div class="card"><h3>بيانات الشركة</h3><p>سيتم إضافتها هنا...</p></div>
+                <div class="card">
+                    <h3>بيانات الشركة</h3>
+                    <div class="form-group"><label>اسم الشركة</label><input type="text" id="cName"></div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <div class="form-group"><label>السجل التجاري</label><input type="text" id="cCR"></div>
+                        <div class="form-group"><label>الرقم الضريبي</label><input type="text" id="cVAT"></div>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <div class="form-group"><label>رقم الهاتف</label><input type="text" id="cPhone"></div>
+                        <div class="form-group"><label>رقم الواتساب</label><input type="text" id="cWhatsApp"></div>
+                    </div>
+                    <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="cEmail"></div>
+                    <div class="form-group"><label>العنوان</label><input type="text" id="cAddress"></div>
+                    <button class="btn-full" onclick="saveCompany()">حفظ البيانات</button>
+                </div>
             </div>
 
             <!-- 5. البنوك -->
             <div id="banks-section" class="hidden">
-                <div class="card"><h3>البنوك</h3><p>سيتم إضافتها هنا...</p></div>
+                <div class="card">
+                    <h3>إدارة الحسابات البنكية</h3>
+                    <input type="hidden" id="edit-b-id">
+                    <div class="form-group"><label>اسم البنك</label><input type="text" id="bBank"></div>
+                    <div class="form-group"><label>اسم صاحب الحساب</label><input type="text" id="bAcc"></div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <div class="form-group"><label>العملة</label><input type="text" id="bCurrency" placeholder="SAR"></div>
+                        <div class="form-group"><label>رقم الآيبان (IBAN)</label><input type="text" id="bIban"></div>
+                    </div>
+                    <button class="btn-full" onclick="saveBank()">حفظ الحساب</button>
+                </div>
+                <div class="card">
+                    <h3>الحسابات الحالية</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>م</th><th>البنك</th><th>صاحب الحساب</th><th>العملة</th><th>الآيبان</th><th>إجراءات</th></tr></thead>
+                            <tbody id="banks-list"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
             <!-- 6. التوصيل -->
             <div id="delivery-section" class="hidden">
-                <div class="card"><h3>التوصيل</h3><p>سيتم إضافتها هنا...</p></div>
+                <div class="card">
+                    <h3>شركات الشحن المتعاقدة</h3>
+                    <input type="hidden" id="edit-dc-id">
+                    <div class="form-group"><label>اسم الشركة</label><input type="text" id="dcName"></div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <div class="form-group"><label>الرسوم (ر.س)</label><input type="number" id="dcFee"></div>
+                        <div class="form-group"><label>المدة</label><input type="text" id="dcTime" placeholder="2-3 أيام"></div>
+                    </div>
+                    <div class="form-group"><label>بيانات التواصل</label><input type="text" id="dcContact"></div>
+                    <button class="btn-full" onclick="saveDeliveryCo()">حفظ الشركة</button>
+                </div>
+                <div class="card">
+                    <h3>شركات الشحن</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>م</th><th>الاسم</th><th>الرسوم</th><th>المدة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+                            <tbody id="delivery-list"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
-            <!-- 7. إعدادات الدفع -->
+            <!-- 7. إعدادات الدفع (تم تعديلها) -->
             <div id="payment-section" class="hidden">
                 <div class="card">
                     <h3>ربط بوابة الدفع</h3>
-                    <div class="settings-info">هام: المفتاح السري (Secret Key) يوضع في إعدادات Supabase (Secrets) وليس هنا.</div>
                     <div class="form-group"><label>بوابة الدفع</label><select id="pay-provider"><option value="moyasar">Moyasar</option></select></div>
-                    <div class="form-group"><label>Publishable Key (العام)</label><input type="text" id="pay-pub-key"></div>
+                    <div class="form-group"><label>Publishable Key (العام)</label><input type="password" id="pay-pub-key" placeholder="أدخل المفتاح هنا..."></div>
                     <button class="btn-full" onclick="savePaymentSettings()">حفظ المفتاح العام</button>
                 </div>
             </div>
