@@ -4,9 +4,16 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let authSettings = { user: 'admin', pass: '123456' };
 let ordersData = [];
 
-function loginManual() { if (document.getElementById('login-user').value.trim() === authSettings.user && document.getElementById('login-pass').value === authSettings.pass) { showDashboard(); } else { alert('بيانات غير صحيحة'); } }
+function loginManual() { 
+    if (document.getElementById('login-user').value.trim() === authSettings.user && document.getElementById('login-pass').value === authSettings.pass) { 
+        sessionStorage.setItem('isLoggedIn', 'true'); // إضافة حفظ الجلسة
+        showDashboard(); 
+    } else { 
+        alert('بيانات غير صحيحة'); 
+    } 
+}
 function showDashboard() { document.getElementById('login-screen').classList.add('hidden'); document.getElementById('main-dashboard').classList.remove('hidden'); fetchOrders(); }
-function logout() { document.getElementById('main-dashboard').classList.add('hidden'); document.getElementById('login-screen').classList.remove('hidden'); }
+function logout() { sessionStorage.removeItem('isLoggedIn'); document.getElementById('main-dashboard').classList.add('hidden'); document.getElementById('login-screen').classList.remove('hidden'); }
 
 function switchTab(tabName, event) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); 
