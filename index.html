@@ -7,29 +7,62 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- شاشة تسجيل الدخول -->
     <div id="login-screen">
         <div class="login-card">
-            <img src="Logo.jpeg" id="login-logo-img" alt="كنز المدينة" class="login-logo">
             <h2 style="color:#4E1F2F;">لوحة التحكم</h2>
-            <div class="form-group"><input type="text" id="login-user" value="admin" placeholder="اسم المستخدم"></div>
-            <div class="form-group"><input type="password" id="login-pass" placeholder="كلمة المرور"></div>
-            <button class="btn-full" onclick="loginManual()">دخول</button>
+            <div class="form-group" style="text-align:right;"><label>اسم المستخدم</label><input type="text" id="login-user" value="admin"></div>
+            <div class="form-group" style="text-align:right;"><label>كلمة المرور</label><input type="password" id="login-pass"></div>
+            <button class="btn-full" onclick="loginManual()">تسجيل الدخول</button>
+            <div class="error-msg" id="login-error">بيانات الدخول غير صحيحة</div>
         </div>
     </div>
 
+    <!-- لوحة التحكم الرئيسية -->
     <div id="main-dashboard" class="hidden">
-        <div class="header"><span>كنز المدينة</span><button class="logout-btn" onclick="logout()">خروج</button></div>
+        <div class="header">
+            <span>متجر كنز المدينة</span>
+            <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+        </div>
+        
         <div class="tabs">
-            <div class="tab" onclick="switchTab('products', event)">المنتجات</div>
             <div class="tab active" onclick="switchTab('reports', event)">التقارير</div>
+            <div class="tab" onclick="switchTab('products', event)">المنتجات</div>
+            <div class="tab" onclick="switchTab('merchants', event)">التجار (الآجل)</div>
+            <div class="tab" onclick="switchTab('company', event)">بيانات الشركة</div>
+            <div class="tab" onclick="switchTab('banks', event)">البنوك</div>
+            <div class="tab" onclick="switchTab('delivery', event)">التوصيل</div>
             <div class="tab" onclick="switchTab('payment', event)">إعدادات الدفع</div>
         </div>
 
         <div class="container">
+            <!-- 1. المنتجات -->
             <div id="products-section" class="hidden">
-                <div class="card"><h3>المنتجات</h3><p>يرجى إدارتها من صفحة Supabase Table Editor.</p></div>
+                <div class="card">
+                    <h3 id="product-form-title">إضافة منتج جديد</h3>
+                    <input type="hidden" id="edit-p-id">
+                    <div class="form-group"><label>اسم المنتج</label><input type="text" id="pName"></div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px;">
+                        <div class="form-group"><label>الكود</label><input type="text" id="pCode"></div>
+                        <div class="form-group"><label>السعر (ر.س)</label><input type="number" id="pPrice"></div>
+                        <div class="form-group"><label>الكمية</label><input type="number" id="pStock"></div>
+                    </div>
+                    <div class="form-group"><label>القسم</label><input type="text" id="pCategory" placeholder="تمور، مسابح..."></div>
+                    <div class="form-group"><label>رابط الصورة (URL)</label><input type="url" id="pImage" placeholder="https://..."></div>
+                    <button class="btn-full" onclick="saveProduct()">حفظ المنتج</button>
+                </div>
+                <div class="card">
+                    <h3>المنتجات الحالية</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>م</th><th>الكود</th><th>الاسم</th><th>السعر</th><th>المخزون</th><th>إجراءات</th></tr></thead>
+                            <tbody id="products-list"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
+            <!-- 2. التقارير (الحقيقية) -->
             <div id="reports-section">
                 <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr);">
                     <div class="kpi-card"><div class="kpi-value" id="kpi-sales">0</div><div class="kpi-label">إجمالي المبيعات</div></div>
@@ -48,17 +81,40 @@
                 </div>
             </div>
 
+            <!-- 3. التجار -->
+            <div id="merchants-section" class="hidden">
+                <div class="card"><h3>إدارة التجار (الآجل)</h3><p>سيتم إضافتها هنا...</p></div>
+            </div>
+
+            <!-- 4. الشركة -->
+            <div id="company-section" class="hidden">
+                <div class="card"><h3>بيانات الشركة</h3><p>سيتم إضافتها هنا...</p></div>
+            </div>
+
+            <!-- 5. البنوك -->
+            <div id="banks-section" class="hidden">
+                <div class="card"><h3>البنوك</h3><p>سيتم إضافتها هنا...</p></div>
+            </div>
+
+            <!-- 6. التوصيل -->
+            <div id="delivery-section" class="hidden">
+                <div class="card"><h3>التوصيل</h3><p>سيتم إضافتها هنا...</p></div>
+            </div>
+
+            <!-- 7. إعدادات الدفع -->
             <div id="payment-section" class="hidden">
                 <div class="card">
                     <h3>ربط بوابة الدفع</h3>
-                    <p style="color:#d32f2f; font-size:14px;">هام: المفتاح السري (Secret Key) يجب أن يوضع في إعدادات Supabase (Secrets) وليس هنا.</p>
+                    <div class="settings-info">هام: المفتاح السري (Secret Key) يوضع في إعدادات Supabase (Secrets) وليس هنا.</div>
                     <div class="form-group"><label>بوابة الدفع</label><select id="pay-provider"><option value="moyasar">Moyasar</option></select></div>
-                    <div class="form-group"><label>Publishable Key (العام فقط)</label><input type="text" id="pay-pub-key"></div>
+                    <div class="form-group"><label>Publishable Key (العام)</label><input type="text" id="pay-pub-key"></div>
                     <button class="btn-full" onclick="savePaymentSettings()">حفظ المفتاح العام</button>
                 </div>
             </div>
+
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
 </body>
