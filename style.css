@@ -82,3 +82,6 @@ th { background: #E8DFC8; color: #4E1F2F; font-weight: bold; border-bottom: 2px 
 .status-badge { padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: bold; }
 .status-active { background: #A7F3D0; color: #065F46; }
 .status-inactive { background: #FECACA; color: #991B1B; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid #E8DFC8; text-align: right; }
+th { background: #F1EADB; color: #4E1F2F; }
